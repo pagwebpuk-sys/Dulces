@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DulceApuk | Repostería Fina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --wine-red: #5D001E;       /* Rojo Vino Puro */
+            --deep-wine: #3a000f;      /* Rojo más oscuro para sombras */
+            --gold: #D4AF37;           /* Dorado Oro */
+            --light-gold: #f3e5ab;     /* Dorado suave */
+            --white: #ffffff;
+            --off-white: #f9f9f9;
+            --text-dark: #333333;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--off-white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--wine-red);
+        }
+
+        a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER / NAVEGACIÓN --- */
+        header {
+            background-color: var(--wine-red);
+            color: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            margin-left: 25px;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* --- HERO SECTION (Portada) --- */
+        .hero {
+            /* Reemplaza esta URL con tu imagen principal si lo deseas */
+            background: linear-gradient(rgba(93, 0, 30, 0.7), rgba(93, 0, 30, 0.7)), url('https://source.unsplash.com/1600x900/?bakery,cake');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--wine-red);
+            padding: 12px 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 2px;
+            border: 2px solid var(--gold);
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        /* --- MENÚ / GALERÍA --- */
+        .menu-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--gold);
+            margin: 15px auto 0;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid #eee;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--wine-red);
+        }
+
+        .card-content p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* --- CONTACTO Y PIE DE PÁGINA --- */
+        .contact-section {
+            background-color: var(--wine-red);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .contact-info h2 {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .phone-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--white);
+            display: block;
+            margin: 20px 0;
+            border: 2px solid var(--gold);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 5px;
+        }
+
+        .phone-number:hover {
+            background-color: var(--gold);
+            color: var(--wine-red);
+        }
+
+        .location-box {
+            margin-top: 40px;
+            background: var(--white);
+            color: var(--text-dark);
+            padding: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 2px solid var(--gold);
+        }
+
+        footer {
+            background-color: var(--deep-wine);
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--gold);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .navbar { flex-direction: column; gap: 15px; }
+            .nav-links a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">DulceApuk</div>
+            <nav class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#menu">Delicias</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>DulceApuk</h1>
+            <p>Donde el sabor encuentra la elegancia.</p>
+            <a href="#contacto" class="btn-gold">Hacer un Pedido</a>
+        </div>
+    </section>
+
+    <!-- Menú / Lo más...(Grid) -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Nuestras Especialidades</h2>
+            
+            <div class="grid-container">
+                <!-- Item 1 -->
+                <div class="card">
+                    <!-- Asegúrate de tener este archivo en tu carpeta -->
+                    <img src="reposteria-og.jpg" alt="Lo más delicioso">
+                    <div class="card-content">
+                        <h3>Lo más Delicioso</h3>
+                        <p>Una selección exclusiva de nuestros sabores signature que no puedes perderte.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="card">
+                    <!-- Asegúrate de tener este archivo en tu carpeta -->
+                    <img src="Variedad-de-Decoracion-de-chocolate.jpg" alt="Lo más dulce">
+                    <div class="card-content">
+                        <h3>Lo más Dulce</h3>
+                        <p>Decoraciones de chocolate puro elaboradas artesanalmente para	endulzar tu momento.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="card">
+                    <!-- Asegúrate de tener este archivo en tu carpeta -->
+                    <img src="250px-Avila_-_reposteria_07a.jpg" alt="Lo más sabroso">
+                    <div class="card-content">
+                        <h3>Lo más Sabroso</h3>
+                        <p>La combinación perfecta de texturas y sabores que hacen de cada bocado una experiencia única.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto y Ubicación -->
+    <section class="contact-section" id="contacto">
+        <div class="container contact-info">
+            <h2>Contáctenos</h2>
+            <p>Estamos listos para hacer tu celebración aún más dulce.</p>
+            
+            <a href="tel:8298842701" class="phone-number">829 884 2701</a>
+
+            <div class="location-box">
+                <h3>Ubicación y Más</h3>
+                <p>Visítanos para ver nuestra vitrina o contáctanos para pedidos personalizados.</p>
+                <!-- Aquí podrías poner un iframe de Google Maps si tienes la dirección -->
+                <br>
+                <small>[Insertar Dirección o Mapa Aquí]</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 DulceApuk. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+  </html>
